@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arc Raiders Stream Deck MK2 Icon Preview</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-1: #080b14;
+      --bg-2: #0d1220;
+      --deck-top: #1a2235;
+      --deck-bottom: #111826;
+      --key-bg: #060810;
+      --key-border: #2a3a56;
+      --key-glow: #00c8ff;
+      --text-main: #e0f0ff;
+      --text-subtle: #7099bb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(1200px 500px at 50% -120px, #0a1a35 0%, transparent 70%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: min(960px, 100%);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(20px, 2.8vw, 34px);
+      letter-spacing: 0.02em;
+    }
+
+    .header p {
+      margin: 6px 0 0;
+      color: var(--text-subtle);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .controls button {
+      border: 1px solid #3a5278;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #182440, #0e1828);
+      color: #c8e4ff;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .controls button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 40, 80, 0.55);
+    }
+
+    .deck-shell {
+      position: relative;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--deck-top), var(--deck-bottom));
+      border-radius: 26px;
+      padding: 28px;
+      border: 1px solid #2e4060;
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(0, 200, 255, 0.06),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.28);
+      width: fit-content;
+    }
+
+    .screw {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #5a7898, #111e2e 80%);
+      border: 1px solid #5a7898;
+      opacity: 0.75;
+    }
+
+    .screw::before {
+      content: "";
+      position: absolute;
+      inset: 5px 1px;
+      border-top: 1px solid #a0c4e4;
+      transform: rotate(25deg);
+      opacity: 0.5;
+    }
+
+    .screw.tl { top: 10px; left: 10px; }
+    .screw.tr { top: 10px; right: 10px; }
+    .screw.bl { bottom: 10px; left: 10px; }
+    .screw.br { bottom: 10px; right: 10px; }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 112px);
+      gap: 14px;
+    }
+
+    .key {
+      appearance: none;
+      width: 112px;
+      height: 112px;
+      border-radius: 18px;
+      border: 1px solid var(--key-border);
+      background:
+        linear-gradient(180deg, rgba(0, 200, 255, 0.03), rgba(0, 0, 0, 0.2)),
+        var(--key-bg);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      justify-items: center;
+      padding: 10px 8px 8px;
+      cursor: pointer;
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 200, 255, 0.04),
+        inset 0 -10px 14px rgba(0, 0, 0, 0.36),
+        0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .key:hover {
+      transform: translateY(-2px);
+      border-color: #3a6090;
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 200, 255, 0.06),
+        inset 0 -10px 14px rgba(0, 0, 0, 0.36),
+        0 10px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .key.active {
+      border-color: var(--key-glow);
+      box-shadow:
+        0 0 0 1px rgba(0, 200, 255, 0.35),
+        0 0 20px rgba(0, 200, 255, 0.2),
+        inset 0 -10px 14px rgba(0, 0, 0, 0.38);
+    }
+
+    .key img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .key .label {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #b8d8f8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      line-height: 1.15;
+      min-height: 22px;
+    }
+
+    .hide-labels .key .label {
+      visibility: hidden;
+    }
+
+    .status {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 13px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .deck-shell {
+        padding: 18px;
+      }
+
+      .deck-grid {
+        grid-template-columns: repeat(5, 86px);
+        gap: 10px;
+      }
+
+      .key {
+        width: 86px;
+        height: 86px;
+        border-radius: 14px;
+        padding: 8px 6px 6px;
+      }
+
+      .key img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .key .label {
+        font-size: 9px;
+        min-height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Arc Raiders Stream Deck MK2</h1>
+      <p>Virtual key preview · PvE raid loadout · 15 action keys + extras</p>
+    </header>
+
+    <section class="controls">
+      <button id="toggle-labels" type="button">Toggle Labels</button>
+      <button id="clear-selection" type="button">Clear Selection</button>
+    </section>
+
+    <section class="deck-shell" aria-label="Virtual Stream Deck MK2">
+      <span class="screw tl" aria-hidden="true"></span>
+      <span class="screw tr" aria-hidden="true"></span>
+      <span class="screw bl" aria-hidden="true"></span>
+      <span class="screw br" aria-hidden="true"></span>
+
+      <div id="deck-grid" class="deck-grid"></div>
+    </section>
+
+    <div class="status" id="status-line">Click any key to inspect icon mapping.</div>
+
+    <section style="margin-top:28px; text-align:center;">
+      <p style="color:var(--text-subtle);font-size:13px;margin:0 0 14px;">Extra keys (assign to spare keys or second profile page)</p>
+      <div id="extra-grid" style="display:flex;gap:14px;justify-content:center;"></div>
+    </section>
+  </main>
+
+  <script>
+    const keyIcons = [
+      { number: 1,  file: "01-voice-call.png",   label: "Voice Call" },
+      { number: 2,  file: "02-flashlight.png",   label: "Flashlight" },
+      { number: 3,  file: "03-map-extract.png",  label: "Map / Extract" },
+      { number: 4,  file: "04-scope-mode.png",   label: "ADS / Scope" },
+      { number: 5,  file: "05-night-vision.png", label: "Night Vision" },
+      { number: 6,  file: "06-primary.png",      label: "Primary" },
+      { number: 7,  file: "07-secondary.png",    label: "Secondary" },
+      { number: 8,  file: "08-pistol.png",       label: "Pistol" },
+      { number: 9,  file: "09-melee.png",        label: "Melee" },
+      { number: 10, file: "10-reload.png",       label: "Reload" },
+      { number: 11, file: "11-medkit.png",       label: "Med Kit" },
+      { number: 12, file: "12-stim.png",         label: "Stim" },
+      { number: 13, file: "13-grenade.png",      label: "Grenade" },
+      { number: 14, file: "14-arc-scan.png",     label: "Arc Scan" },
+      { number: 15, file: "15-extract.png",      label: "Extract" },
+    ];
+
+    const grid = document.getElementById("deck-grid");
+    const statusLine = document.getElementById("status-line");
+    const toggleLabelsButton = document.getElementById("toggle-labels");
+    const clearSelectionButton = document.getElementById("clear-selection");
+
+    function setStatus(text) {
+      statusLine.textContent = text;
+    }
+
+    function clearSelection() {
+      document.querySelectorAll(".key.active").forEach((key) => key.classList.remove("active"));
+      setStatus("Selection cleared.");
+    }
+
+    keyIcons.forEach((icon) => {
+      const keyButton = document.createElement("button");
+      keyButton.type = "button";
+      keyButton.className = "key";
+      keyButton.title = `Key ${icon.number}: ${icon.label}`;
+      keyButton.setAttribute("aria-label", `Key ${icon.number}: ${icon.label}`);
+
+      keyButton.innerHTML = `
+        <img src="icons/${icon.file}" alt="${icon.label} icon" loading="lazy" />
+        <span class="label">${icon.number}. ${icon.label}</span>
+      `;
+
+      keyButton.addEventListener("click", () => {
+        document.querySelectorAll(".key.active").forEach((key) => key.classList.remove("active"));
+        keyButton.classList.add("active");
+        setStatus(`Key ${icon.number}: ${icon.label} -> icons/${icon.file}`);
+      });
+
+      grid.appendChild(keyButton);
+    });
+
+    const extraIcons = [
+      { number: 16, file: "16-mumble.png",  label: "VOIP / Mumble" },
+      { number: 17, file: "17-crouch.png",  label: "Crouch" },
+      { number: 18, file: "18-sprint.png",  label: "Sprint" },
+    ];
+
+    const extraGrid = document.getElementById("extra-grid");
+    extraIcons.forEach((icon) => {
+      const keyButton = document.createElement("button");
+      keyButton.type = "button";
+      keyButton.className = "key";
+      keyButton.title = icon.label;
+      keyButton.setAttribute("aria-label", icon.label);
+      keyButton.innerHTML = `
+        <img src="icons/${icon.file}" alt="${icon.label} icon" loading="lazy" />
+        <span class="label">${icon.label}</span>
+      `;
+      keyButton.addEventListener("click", () => {
+        document.querySelectorAll(".key.active").forEach((k) => k.classList.remove("active"));
+        keyButton.classList.add("active");
+        setStatus(`${icon.label} -> icons/${icon.file}`);
+      });
+      extraGrid.appendChild(keyButton);
+    });
+
+    toggleLabelsButton.addEventListener("click", () => {
+      document.body.classList.toggle("hide-labels");
+      const hidden = document.body.classList.contains("hide-labels");
+      setStatus(hidden ? "Labels hidden." : "Labels visible.");
+    });
+
+    clearSelectionButton.addEventListener("click", clearSelection);
+  </script>
+</body>
+</html>
